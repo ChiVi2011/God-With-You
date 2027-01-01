@@ -8,7 +8,7 @@
 
 // [SỬA] Địa chỉ backend production (Render) để frontend deploy riêng gọi được API
 // mà không cần cấu hình thêm biến môi trường trên trang tĩnh.
-const PROD_API_BASE = "https://god-with-you-f133.onrender.com";
+const PROD_API_BASE = "https://god-with-you-h8gr.onrender.com";
 
 const API_BASE = (
   import.meta.env.VITE_API_BASE_URL ||
