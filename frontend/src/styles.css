@@ -1,0 +1,805 @@
+/* ============================================================
+ * GOD WITH YOU — Giao diện mẫu
+ * Tối giản, trang trọng, tĩnh lặng.
+ * Mobile-first: tối ưu điện thoại & iPad 11" (dọc/ngang).
+ * ============================================================ */
+
+:root {
+  --bg: #f5f0e6;
+  --surface: #fffdf8;
+  --surface-soft: #faf6ec;
+  --ink: #1e2a3a;
+  --ink-soft: #556173;
+  --ink-faint: #8b8f97;
+  --gold: #a88446;
+  --gold-soft: #d7c29a;
+  --gold-faint: rgba(168, 132, 70, 0.16);
+  --line: rgba(30, 42, 58, 0.12);
+  --danger: #9b3d2e;
+  --danger-bg: #fbefeb;
+  --shadow-card: 0 28px 60px -34px rgba(30, 42, 58, 0.4);
+  --font-serif:
+    "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia,
+    ui-serif, serif;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* ============================================================
+ * BỐ CỤC CHÍNH
+ * ============================================================ */
+
+.app {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding:
+    max(18px, env(safe-area-inset-top))
+    max(18px, env(safe-area-inset-right))
+    max(22px, env(safe-area-inset-bottom))
+    max(18px, env(safe-area-inset-left));
+  background:
+    radial-gradient(
+      1100px 620px at 50% -8%,
+      #fffbf2 0%,
+      rgba(255, 251, 242, 0) 62%
+    ),
+    radial-gradient(
+      900px 600px at 85% 110%,
+      rgba(215, 194, 154, 0.28) 0%,
+      rgba(215, 194, 154, 0) 60%
+    ),
+    linear-gradient(180deg, #f7f2e9 0%, #efe7d7 100%);
+}
+
+.topbar {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-brand {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 248, 0.72);
+}
+
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 10px 16px;
+  min-height: 40px;
+  border-radius: 999px;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.lang-btn.is-active {
+  background: var(--ink);
+  color: #fdf9f0;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(22px, 5vh, 56px) 0;
+}
+
+.shell {
+  width: 100%;
+  max-width: 640px;
+  text-align: center;
+}
+
+/* ============================================================
+ * PHẦN GIỚI THIỆU
+ * ============================================================ */
+
+.emblem {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  display: block;
+  color: var(--gold);
+}
+
+.title {
+  margin: 0 auto;
+  max-width: 16em;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 5.4vw, 2.15rem);
+  line-height: 1.3;
+  letter-spacing: 0.055em;
+  color: var(--ink);
+  text-wrap: balance;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  margin: 14px auto 0;
+  max-width: 34em;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* ============================================================
+ * FORM CHIA SẺ
+ * ============================================================ */
+
+.share-card {
+  margin-top: clamp(24px, 4.5vh, 38px);
+  padding: clamp(16px, 3.6vw, 26px);
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  text-align: left;
+  animation: fade-up 0.45s ease both;
+}
+
+.sharing-input {
+  display: block;
+  width: 100%;
+  min-height: 164px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 1rem; /* >= 16px để iOS không tự phóng to khi focus */
+  line-height: 1.65;
+  resize: vertical;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.sharing-input::placeholder {
+  color: var(--ink-faint);
+}
+
+.sharing-input:focus {
+  background: #fffdf8;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px var(--gold-faint);
+}
+
+.input-meta {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.char-count {
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.form-error {
+  margin: 0 0 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(155, 61, 46, 0.22);
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.primary-btn {
+  margin-top: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--ink);
+  color: #fdf9f0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  box-shadow: 0 14px 28px -18px rgba(30, 42, 58, 0.8);
+  transition:
+    transform 0.15s ease,
+    background 0.2s ease;
+}
+
+.primary-btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+@media (hover: hover) {
+  .primary-btn:hover {
+    background: #27364b;
+  }
+}
+
+.primary-btn:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+.primary-btn:focus-visible,
+.secondary-btn:focus-visible,
+.lang-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.privacy-note {
+  margin: 14px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.privacy-note svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--gold);
+}
+
+/* ============================================================
+ * TRẠNG THÁI ĐANG CHỜ
+ * ============================================================ */
+
+.loading-view {
+  margin-top: clamp(34px, 7vh, 60px);
+  padding: clamp(26px, 6vw, 44px) 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fade-up 0.45s ease both;
+}
+
+.halo {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(215, 194, 154, 0.65) 0%,
+    rgba(215, 194, 154, 0.12) 55%,
+    rgba(215, 194, 154, 0) 72%
+  );
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
+.halo-core {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #fff8e8 0%,
+    var(--gold-soft) 45%,
+    var(--gold) 100%
+  );
+  box-shadow: 0 0 26px 8px rgba(215, 194, 154, 0.55);
+}
+
+.loading-title {
+  margin: 16px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.loading-sub {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+ * KẾT QUẢ
+ * ============================================================ */
+
+.result-focus {
+  outline: none;
+}
+
+.result-view {
+  margin-top: clamp(24px, 4.5vh, 40px);
+  animation: fade-up 0.5s ease both;
+}
+
+.verse-card,
+.note-card {
+  position: relative;
+  padding: clamp(26px, 5.5vw, 46px) clamp(20px, 5vw, 46px);
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: var(--shadow-card);
+}
+
+.verse-card {
+  overflow: hidden;
+}
+
+/* Dải vàng mảnh phía trên thẻ câu Kinh Thánh */
+.verse-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold-soft) 20%,
+    var(--gold) 50%,
+    var(--gold-soft) 80%,
+    transparent
+  );
+  opacity: 0.85;
+}
+
+.card-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.verse-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px auto 0;
+  max-width: 180px;
+}
+
+.verse-divider::before,
+.verse-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-soft));
+}
+
+.verse-divider::after {
+  background: linear-gradient(90deg, var(--gold-soft), transparent);
+}
+
+.verse-divider span {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  transform: rotate(45deg);
+  background: var(--gold-soft);
+}
+
+.verse-quote {
+  margin: 22px 0 0;
+}
+
+.verse-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.24rem, 3.6vw, 1.62rem);
+  line-height: 1.7;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+/* Dấu ngoặc kép trang trí màu vàng */
+.verse-text::before {
+  content: "“";
+  color: var(--gold);
+  margin-right: 1px;
+}
+
+.verse-text::after {
+  content: "”";
+  color: var(--gold);
+  margin-left: 1px;
+}
+
+.verse-footer {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.verse-cite {
+  font-style: normal;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.verse-translation {
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+}
+
+.result-actions {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+}
+
+.secondary-btn {
+  min-height: 50px;
+  padding: 12px 26px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 248, 0.65);
+  color: var(--ink);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+@media (hover: hover) {
+  .secondary-btn:hover {
+    background: var(--surface);
+    border-color: var(--gold-soft);
+  }
+}
+
+.secondary-btn:active {
+  transform: translateY(1px);
+}
+
+.note-card {
+  text-align: center;
+}
+
+.note-title {
+  margin: 14px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 3.4vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.note-desc {
+  margin: 12px auto 0;
+  max-width: 30em;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.note-card .secondary-btn {
+  margin-top: 24px;
+}
+
+/* ============================================================
+ * CHÂN TRANG
+ * ============================================================ */
+
+.footer {
+  width: 100%;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding-top: 10px;
+}
+
+/* ============================================================
+ * TIỆN ÍCH
+ * ============================================================ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+ * IPAD 11" & TABLET (>= 768px): chữ lớn hơn, khoảng thở rộng hơn
+ * ============================================================ */
+
+@media (min-width: 768px) {
+  .shell {
+    max-width: 700px;
+  }
+
+  .emblem {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 16px;
+  }
+
+  .title {
+    font-size: clamp(2rem, 3.6vw, 2.45rem);
+  }
+
+  .subtitle {
+    margin-top: 16px;
+    font-size: 1.1rem;
+  }
+
+  .sharing-input {
+    min-height: 190px;
+    padding: 18px 20px;
+    font-size: 1.06rem;
+  }
+
+  .primary-btn {
+    min-height: 60px;
+    font-size: 1.04rem;
+  }
+
+  .verse-card,
+  .note-card {
+    border-radius: 28px;
+  }
+}
+
+/* Màn hình thấp / điện thoại xoay ngang: giảm khoảng trống dọc */
+@media (max-height: 560px) and (orientation: landscape) {
+  .main {
+    align-items: flex-start;
+    padding: 20px 0;
+  }
+
+  .emblem {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 10px;
+  }
+
+  .title {
+    font-size: 1.55rem;
+  }
+
+  .subtitle {
+    margin-top: 8px;
+  }
+
+  .sharing-input {
+    min-height: 120px;
+  }
+}
+
+/* iPad 11" xoay ngang / màn hình rộng nhưng thấp: thu gọn khoảng cách dọc
+   để form và kết quả nằm gọn trong một màn hình, hạn chế phải cuộn. */
+@media (min-width: 768px) and (orientation: landscape) and (max-height: 900px) {
+  .app {
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  .main {
+    padding: 12px 0;
+  }
+
+  .emblem {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 6px;
+  }
+
+  .title {
+    font-size: clamp(1.45rem, 2.6vw, 1.8rem);
+  }
+
+  .subtitle {
+    margin-top: 8px;
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+
+  .share-card {
+    margin-top: 16px;
+    padding: 18px 22px;
+  }
+
+  .sharing-input {
+    min-height: 112px;
+    padding: 12px 16px;
+    font-size: 1rem;
+  }
+
+  .input-meta {
+    margin-top: 4px;
+  }
+
+  .primary-btn {
+    margin-top: 10px;
+    min-height: 50px;
+    padding: 10px 20px;
+  }
+
+  .privacy-note {
+    margin-top: 10px;
+  }
+
+  .result-view {
+    margin-top: 16px;
+  }
+
+  .verse-card,
+  .note-card {
+    padding: 20px 34px;
+  }
+
+  .card-label {
+    font-size: 0.66rem;
+  }
+
+  .verse-divider {
+    margin-top: 8px;
+  }
+
+  .verse-quote {
+    margin-top: 12px;
+  }
+
+  .verse-text {
+    font-size: clamp(1.08rem, 2vw, 1.32rem);
+    line-height: 1.55;
+  }
+
+  .verse-footer {
+    margin-top: 12px;
+  }
+
+  .note-title {
+    margin-top: 8px;
+    font-size: 1.25rem;
+  }
+
+  .note-desc {
+    margin-top: 8px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .result-actions {
+    margin-top: 12px;
+  }
+
+  .secondary-btn {
+    min-height: 44px;
+    padding: 9px 22px;
+  }
+
+  .note-card .secondary-btn {
+    margin-top: 14px;
+  }
+
+  .footer {
+    padding-top: 4px;
+    font-size: 0.66rem;
+  }
+}
+
+/* Tôn trọng cài đặt giảm chuyển động của hệ điều hành */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
