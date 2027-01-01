@@ -221,6 +221,7 @@ npm run dev        # http://localhost:5173
 - Khi chạy dev, Vite proxy `/api/...` sang `http://localhost:5000` (cấu hình trong `frontend/vite.config.js`).
 - Mở trên iPad/điện thoại cùng mạng Wi-Fi: chạy `npm run dev` (đã bật `host: true`) rồi mở `http://<IP-máy-tính>:5173`. Thiết bị chỉ cần truy cập được máy tính ở cổng 5173; proxy gọi backend ở `localhost:5000` trên máy tính.
 - Build production: `npm run build` trong `frontend/`. Khi build, frontend mặc định gọi backend đã deploy tại `https://god-with-you-h8gr.onrender.com` (khai báo trong `frontend/src/api.js`); có thể ghi đè bằng biến `VITE_API_BASE_URL` lúc build.
+- Icon khi lưu trang ra màn hình chính điện thoại (PWA): `frontend/public/manifest.webmanifest`, icon PNG trong `frontend/public/icons/` (192, 512, maskable, `apple-touch-icon` 180), service worker tối giản `frontend/public/sw.js` (không cache) đăng ký trong `frontend/src/main.jsx`. Trên iOS dùng Safari → Chia sẻ → "Thêm vào MH chính"; trên Android dùng Chrome → menu → "Thêm vào màn hình chính" / "Cài đặt ứng dụng".
 
 ### Deploy lên Render
 

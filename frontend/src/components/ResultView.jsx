@@ -15,7 +15,9 @@ export default function ResultView({ result, t, lang, onReset }) {
 
   // ---------- Các trạng thái không có câu Kinh Thánh ----------
   if (!isMatched) {
-    const status = NOTE_STATUSES.includes(result?.status) ? result.status : null;
+    const status = NOTE_STATUSES.includes(result?.status)
+      ? result.status
+      : null;
     const title = status ? t.status[status].title : t.errors.generic;
     const description = status ? t.status[status].description : "";
 
@@ -56,9 +58,9 @@ export default function ResultView({ result, t, lang, onReset }) {
       <article className="verse-card">
         <span className="card-label">{t.verseLabel}</span>
 
-        <div className="verse-divider" aria-hidden="true">
+        {/* <div className="verse-divider" aria-hidden="true">
           <span />
-        </div>
+        </div> */}
 
         <blockquote className="verse-quote">
           <p className="verse-text">{content}</p>
