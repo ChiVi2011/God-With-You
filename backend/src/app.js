@@ -3,6 +3,39 @@ const verseRoutes = require("./routes/verseRoutes");
 
 const app = express();
 
+// ========================================
+// CORS
+// ========================================
+// [SỬA] Frontend có thể được deploy ở domain khác (ví dụ Render Static Site)
+// nên backend phải trả header CORS, nếu không trình duyệt sẽ chặn request.
+// - CLIENT_URL: danh sách origin được phép, cách nhau bởi dấu phẩy.
+//   Không đặt -> cho phép mọi origin ("*"); API không dùng cookie/session.
+const ALLOWED_ORIGINS = (process.env.CLIENT_URL || "*")
+  .split(",")
+  .map((origin) => origin.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+
+  if (ALLOWED_ORIGINS.includes("*")) {
+    res.setHeader("Access-Control-Allow-Origin", "*");
+  } else if (origin && ALLOWED_ORIGINS.includes(origin.replace(/\/+$/, ""))) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+  }
+
+  // Trình duyệt gửi request OPTIONS (preflight) trước POST JSON khác origin
+  if (req.method === "OPTIONS") {
+    res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Max-Age", "600");
+    return res.sendStatus(204);
+  }
+
+  next();
+});
+
 app.use(express.json());
 
 // ========================================

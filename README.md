@@ -220,7 +220,14 @@ npm run dev        # http://localhost:5173
 
 - Khi chạy dev, Vite proxy `/api/...` sang `http://localhost:5000` (cấu hình trong `frontend/vite.config.js`).
 - Mở trên iPad/điện thoại cùng mạng Wi-Fi: chạy `npm run dev` (đã bật `host: true`) rồi mở `http://<IP-máy-tính>:5173`. Thiết bị chỉ cần truy cập được máy tính ở cổng 5173; proxy gọi backend ở `localhost:5000` trên máy tính.
-- Build production: `npm run build` trong `frontend/`; có thể đặt `VITE_API_BASE_URL` nếu backend nằm ở origin khác.
+- Build production: `npm run build` trong `frontend/`. Khi build, frontend mặc định gọi backend đã deploy tại `https://god-with-you-f133.onrender.com` (khai báo trong `frontend/src/api.js`); có thể ghi đè bằng biến `VITE_API_BASE_URL` lúc build.
+
+### Deploy lên Render
+
+- **Backend (Web Service):** Root Directory `backend`, Build Command `npm install`, Start Command `node src/server.js`; đặt biến môi trường `MONGO_URL`, `GEMINI_API_KEY`, `GEMINI_MODEL`.
+- **Frontend (Static Site):** Root Directory `frontend`, Build Command `npm install && npm run build`, Publish Directory `dist`. Không cần đặt biến môi trường vì đã mặc định gọi backend Render; muốn đổi backend thì đặt `VITE_API_BASE_URL`.
+- **CORS:** backend trả header CORS cho mọi origin theo mặc định (`CLIENT_URL` không đặt). Nếu muốn giới hạn, đặt `CLIENT_URL` trên backend thành danh sách origin cách nhau bởi dấu phẩy (ví dụ `https://god-with-you-frontend.onrender.com`).
+- URL backend: `https://god-with-you-f133.onrender.com` — chỉ là API (không có giao diện). Giao diện nằm ở Static Site của frontend.
 
 Biến môi trường backend cần có (trong `backend/.env`):
 
@@ -228,6 +235,7 @@ Biến môi trường backend cần có (trong `backend/.env`):
 - `GEMINI_API_KEY`: API key của Google Gemini.
 - `GEMINI_MODEL`: tên model Gemini sử dụng (ví dụ `gemini-3.1-flash-lite`).
 - `PORT`: cổng backend (mặc định `5000`).
+- `CLIENT_URL` (tùy chọn): danh sách origin frontend được phép gọi API, cách nhau bởi dấu phẩy. Không đặt = cho phép mọi origin.
 
 ## Tiến độ
 
