@@ -58,9 +58,9 @@ export default function ResultView({ result, t, lang, onReset }) {
       <article className="verse-card">
         <span className="card-label">{t.verseLabel}</span>
 
-        {/* <div className="verse-divider" aria-hidden="true">
+        <div className="verse-divider" aria-hidden="true">
           <span />
-        </div> */}
+        </div>
 
         <blockquote className="verse-quote">
           <p className="verse-text">{content}</p>
@@ -68,11 +68,11 @@ export default function ResultView({ result, t, lang, onReset }) {
             <cite className="verse-cite">
               {bookName} {verse.chapter},{verse.verse}
             </cite>
-            {translation ? (
+            {/* {translation ? (
               <span className="verse-translation">
                 {t.translationLabel}: {translation}
               </span>
-            ) : null}
+            ) : null} */}
           </footer>
         </blockquote>
       </article>
